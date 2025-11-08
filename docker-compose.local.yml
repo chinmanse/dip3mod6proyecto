@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:18
+    container_name: postgres18
+    environment:
+      POSTGRES_DB: db1
+      POSTGRES_USER: app_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password_seguro}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./compose/postgres/postgresql.conf:/etc/postgresql/postgresql.conf
+    command: >
+      postgres -c config_file=/etc/postgresql/postgresql.conf
+      -c timezone=America/New_York
+    networks:
+      - postgres_net
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+
+networks:
+  postgres_net:
+    driver: bridge
