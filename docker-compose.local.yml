@@ -2,20 +2,14 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:18
-    container_name: postgres18
-    environment:
-      POSTGRES_DB: db1
-      POSTGRES_USER: app_user
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-password_seguro}
+    image: postgres_proy
+    container_name: postgres_proy
+    env_file:
+      - compose/env/db.env
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql
-      - ./compose/postgres/postgresql.conf:/etc/postgresql/postgresql.conf
-    command: >
-      postgres -c config_file=/etc/postgresql/postgresql.conf
-      -c timezone=America/New_York
+      - postgres_data:/var/lib/postgresql/data
     networks:
       - postgres_net
     restart: unless-stopped

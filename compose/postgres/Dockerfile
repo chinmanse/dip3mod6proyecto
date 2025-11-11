@@ -1,8 +1,9 @@
-# Dockerfile
-FROM postgres:18
+FROM postgres:15.2
+
 ENV LANG=en_US.utf8 \
     TZ=UTC
 
+# Install additional packages
 RUN apt-get update && \
     apt-get install -y \
     curl \
@@ -10,9 +11,11 @@ RUN apt-get update && \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
-# Copiar scripts de inicialización si los hay (opcionales)
-# COPY ./init.sql /docker-entrypoint-initdb.d/
+# Copy and execute SQL scripts
+# COPY init.sql /docker-entrypoint-initdb.d/
+
+# Set timezone
 RUN echo "UTC" > /etc/timezone
 RUN dpkg-reconfigure -f noninteractive tzdata
-# Exponer el puerto
-EXPOSE 5432
+
+WORKDIR /home/dbs
